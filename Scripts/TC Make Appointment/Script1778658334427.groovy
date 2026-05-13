@@ -17,23 +17,39 @@ import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 import internal.GlobalVariable as GlobalVariable
 import org.openqa.selenium.Keys as Keys
 import com.kms.katalon.core.testobject.ConditionType as ConditionType
+import com.kms.katalon.core.webui.common.WebUiCommonHelper as Helper
+import org.openqa.selenium.JavascriptExecutor
+import org.openqa.selenium.WebElement
+import com.kms.katalon.core.webui.driver.DriverFactory
+ org.openqa.selenium.chrome.ChromeDriver
+import org.openqa.selenium.chrome.ChromeOptions
+import org.openqa.selenium.WebDriver
+import org.openqa.selenium.By
+import org.openqa.selenium.WebElement
 
-WebUI.openBrowser('https://katalon-demo-cura.herokuapp.com/profile.php#login')
-//WebUI.navigateToUrl("https://" + username + ":" + password + "https://katalon-demo-cura.herokuapp.com/profile.php#login")
+String userNameValue = 'John Doe'
+String passwordValue = 'ThisIsNotAPassword'
 
-TestObject username = new TestObject ('username')
-username.addProperty('tag', ConditionType.EQUALS, 'input')
-username.addProperty('id', ConditionType.EQUALS, 'txt-username')
-WebUI.setText(username, 'John Doe')
+WebUI.openBrowser('')
 
-TestObject password = new TestObject ('password')
-password.addProperty('tag', ConditionType.EQUALS, 'input')
-password.addProperty('id', ConditionType.EQUALS, 'txt-password')
-WebUI.setText(password, 'ThisIsNotAPassword')
+WebUI.navigateToUrl('https://katalon-demo-cura.herokuapp.com/profile.php#login')
+
+WebUI.maximizeWindow()
+
+TestObject usernameField = new TestObject('usernameField')
+usernameField.addProperty('id', ConditionType.EQUALS, 'txt-username')
+WebUI.waitForElementVisible(usernameField, 10)
+WebUI.setText(usernameField, userNameValue)
+
+TestObject passwordField = new TestObject('passwordField')
+passwordField.addProperty('id', ConditionType.EQUALS, 'txt-password')
+WebUI.waitForElementVisible(passwordField, 10)
+WebUI.setText(passwordField, passwordValue)
 
 TestObject login = new TestObject ('login')
 login.addProperty('tag', ConditionType.EQUALS, 'button')
 login.addProperty('id', ConditionType.EQUALS, 'btn-login')
+WebUI.verifyElementPresent(login, 10)
 WebUI.click(login)
 
 TestObject clickfasility = new TestObject ('clickfasility')
@@ -46,30 +62,21 @@ selectfasilty.addProperty('tag', ConditionType.EQUALS, 'option')
 selectfasilty.addProperty('value', ConditionType.EQUALS, 'Hongkong CURA Healthcare Center')
 WebUI.click(selectfasilty)
 
-TestObject clickcheckbox = new TestObject ('clickcheckbox')
-clickcheckbox.addProperty('tag', ConditionType.EQUALS, 'input')
-clickcheckbox.addProperty('id', ConditionType.EQUALS, 'chk_hospotal_readmission')
-WebUI.click(clickcheckbox)
+TestObject clickcheckboxhospital = new TestObject('clickcheckboxhospital')
+clickcheckboxhospital.addProperty('tag', ConditionType.EQUALS, 'input')
+clickcheckboxhospital.addProperty('id', ConditionType.EQUALS, 'chk_hospotal_readmission')
+WebUI.click(clickcheckboxhospital)
 
-//TestObject clickdate = new TestObject ('clickdate')
-//clickdate.addProperty('tag', ConditionType.EQUALS, 'div')
-//clickdate.addProperty('class', ConditionType.EQUALS, 'input-group-addon')
-//WebUI.click(clickdate)
+WebUI.executeJavaScript("document.getElementById('txt_visit_date').value='13/05/2026'", null)
 
-TestObject selectdate = new TestObject ('selectdate')
-selectdate.addProperty('tag', ConditionType.EQUALS, 'input')
-selectdate.addProperty('id', ConditionType.EQUALS, 'txt_visit_date')
-WebUI.setText(selectdate, '13/05/2026')
+WebUI.executeJavaScript("document.getElementById('txt_comment').value='Testingautomation'", null)
 
-//TestObject comment = new TestObject ('comment')
-//comment.addProperty('tag', ConditionType.EQUALS, 'textarea')
-//comment.addProperty('placeholder', ConditionType.EQUALS, 'Comment')
-//WebUI.waitForElementVisible(comment, 10)
-//WebUI.setText(comment, 'testing')
+TestObject bookAppointment = new TestObject('bookAppointment')
+bookAppointment.addProperty('id', ConditionType.EQUALS, 'btn-book-appointment')
+WebUI.waitForElementClickable(bookAppointment, 10)
+WebUI.click(bookAppointment)
 
-TestObject comment = new TestObject('comment')
-comment.addProperty('xpath', ConditionType.EQUALS, "//textarea[@id='txt_comment']")
+////WebUI.closeBrowser()
 
-//WebUI.closeBrowser()
 
 

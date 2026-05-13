@@ -17,34 +17,47 @@ import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 import internal.GlobalVariable as GlobalVariable
 import org.openqa.selenium.Keys as Keys
 import com.kms.katalon.core.testobject.ConditionType as ConditionType
+import com.kms.katalon.core.webui.common.WebUiCommonHelper as Helper
+import org.openqa.selenium.JavascriptExecutor
+import org.openqa.selenium.WebElement
+import com.kms.katalon.core.webui.driver.DriverFactory
+ org.openqa.selenium.chrome.ChromeDriver
+import org.openqa.selenium.chrome.ChromeOptions
+import org.openqa.selenium.WebDriver
+import org.openqa.selenium.By
+import org.openqa.selenium.WebElement
 
-WebUI.openBrowser('https://katalon-demo-cura.herokuapp.com/profile.php#login')
-//WebUI.navigateToUrl("https://" + username + ":" + password + "https://katalon-demo-cura.herokuapp.com/profile.php#login")
+String userNameValue = 'John Doe'
+String passwordValue = 'ThisIsNotAPassword'
 
-TestObject username = new TestObject ('username')
-username.addProperty('tag', ConditionType.EQUALS, 'input')
-username.addProperty('id', ConditionType.EQUALS, 'txt-username')
-WebUI.setText(username, 'John Doe')
+WebUI.openBrowser('')
 
-TestObject password = new TestObject ('password')
-password.addProperty('tag', ConditionType.EQUALS, 'input')
-password.addProperty('id', ConditionType.EQUALS, 'txt-password')
-WebUI.setText(password, 'ThisIsNotAPassword')
+WebUI.navigateToUrl('https://katalon-demo-cura.herokuapp.com/profile.php#login')
+
+WebUI.maximizeWindow()
+
+TestObject usernameField = new TestObject('usernameField')
+usernameField.addProperty('id', ConditionType.EQUALS, 'txt-username')
+WebUI.waitForElementVisible(usernameField, 10)
+WebUI.setText(usernameField, userNameValue)
+
+TestObject passwordField = new TestObject('passwordField')
+passwordField.addProperty('id', ConditionType.EQUALS, 'txt-password')
+WebUI.waitForElementVisible(passwordField, 10)
+WebUI.setText(passwordField, passwordValue)
 
 TestObject login = new TestObject ('login')
 login.addProperty('tag', ConditionType.EQUALS, 'button')
 login.addProperty('id', ConditionType.EQUALS, 'btn-login')
+WebUI.verifyElementPresent(login, 10)
 WebUI.click(login)
 
-TestObject clicksidebar = new TestObject ('clicksidebar')
-clicksidebar.addProperty('xpath', ConditionType.EQUALS, "//nav[@id='sidebar-wrapper']")
-WebUI.click(clicksidebar)
+TestObject menuToggle = new TestObject('menuToggle')
+menuToggle.addProperty('id', ConditionType.EQUALS, 'menu-toggle')
+WebUI.waitForElementClickable(menuToggle, 10)
+WebUI.click(menuToggle)
 
-TestObject logout = new TestObject ('logout')
-logout.addProperty('xpath', ConditionType.EQUALS, "//a[text='Logout']")
-WebUI.click(logout)
-
-//WebUI.closeBrowser()
-
-
-
+TestObject logoutButton = new TestObject('logoutButton')
+logoutButton.addProperty('href', ConditionType.EQUALS, 'authenticate.php?logout')
+WebUI.waitForElementVisible(logoutButton, 10)
+WebUI.click(logoutButton)

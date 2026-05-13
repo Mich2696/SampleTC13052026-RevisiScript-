@@ -27,25 +27,29 @@ import org.openqa.selenium.WebDriver
 import org.openqa.selenium.By
 import org.openqa.selenium.WebElement
 
-//String username = "John Doe"
-//String password = "ThisIsNotAPassword"
+String userNameValue = 'John Doe'
+String passwordValue = 'ThisIsNotAPassword'
 
-WebUI.openBrowser('https://katalon-demo-cura.herokuapp.com/profile.php#login')
-//WebUI.navigateToUrl("https://" + username + ":" + password + "https://katalon-demo-cura.herokuapp.com/profile.php#login")
+WebUI.openBrowser('')
 
-TestObject username = new TestObject ('username')
-username.addProperty('tag', ConditionType.EQUALS, 'input')
-username.addProperty('id', ConditionType.EQUALS, 'txt-username')
-WebUI.setText(username, 'John Doe')
+WebUI.navigateToUrl('https://katalon-demo-cura.herokuapp.com/profile.php#login')
 
-TestObject password = new TestObject ('password')
-password.addProperty('tag', ConditionType.EQUALS, 'input')
-password.addProperty('id', ConditionType.EQUALS, 'txt-password')
-WebUI.setText(password, 'ThisIsNotAPassword')
+WebUI.maximizeWindow()
+
+TestObject usernameField = new TestObject('usernameField')
+usernameField.addProperty('id', ConditionType.EQUALS, 'txt-username')
+WebUI.waitForElementVisible(usernameField, 10)
+WebUI.setText(usernameField, userNameValue)
+
+TestObject passwordField = new TestObject('passwordField')
+passwordField.addProperty('id', ConditionType.EQUALS, 'txt-password')
+WebUI.waitForElementVisible(passwordField, 10)
+WebUI.setText(passwordField, passwordValue)
 
 TestObject login = new TestObject ('login')
 login.addProperty('tag', ConditionType.EQUALS, 'button')
 login.addProperty('id', ConditionType.EQUALS, 'btn-login')
+WebUI.verifyElementPresent(login, 10)
 WebUI.click(login)
 
 //WebUI.closeBrowser()
